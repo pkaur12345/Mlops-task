@@ -1,0 +1,8 @@
+2026-04-22 02:01:50,941 - INFO - Job started
+2026-04-22 02:01:50,942 - INFO - Config loaded: seed=42, window=5, version=v1
+2026-04-22 02:01:50,972 - INFO - Columns found: ['timestamp', 'open', 'high', 'low', 'close', 'volume_btc', 'volume_usd']
+2026-04-22 02:01:50,972 - INFO - Rows loaded: 10001
+2026-04-22 02:01:50,990 - INFO - Computing rolling mean
+2026-04-22 02:01:50,994 - INFO - Generating signal
+2026-04-22 02:01:50,995 - INFO - Metrics: {'version': 'v1', 'rows_processed': 9996, 'metric': 'signal_rate', 'value': 0.4991, 'latency_ms': 53, 'seed': 42, 'status': 'success'}
+2026-04-22 02:01:50,995 - INFO - Job completed successfully
