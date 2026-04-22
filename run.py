@@ -32,9 +32,6 @@ def main():
     try:
         logging.info("Job started")
 
-        # =========================
-        # Load and validate config
-        # =========================
         with open(args.config, "r") as f:
             config = yaml.safe_load(f)
 
@@ -51,9 +48,6 @@ def main():
 
         logging.info(f"Config loaded: seed={seed}, window={window}, version={version}")
 
-        # =========================
-        # Load dataset (robust)
-        # =========================
         df = pd.read_csv(args.input)
 
         # If broken CSV (single column), fix it
@@ -84,9 +78,6 @@ def main():
 
         logging.info(f"Rows loaded: {len(df)}")
 
-        # =========================
-        # Convert numeric columns
-        # =========================
         numeric_cols = ["open", "high", "low", "close", "volume_btc", "volume_usd"]
 
         for col in numeric_cols:
@@ -96,9 +87,6 @@ def main():
         # Drop invalid rows
         df = df.dropna(subset=["close"])
 
-        # =========================
-        # Processing
-        # =========================
         logging.info("Computing rolling mean")
         df["rolling_mean"] = df["close"].rolling(window=window).mean()
 
@@ -108,9 +96,6 @@ def main():
         logging.info("Generating signal")
         df["signal"] = (df["close"] > df["rolling_mean"]).astype(int)
 
-        # =========================
-        # Metrics
-        # =========================
         rows_processed = len(df)
         signal_rate = df["signal"].mean()
 
@@ -137,9 +122,6 @@ def main():
         }
         logging.error(str(e))
 
-    # =========================
-    # Write output
-    # =========================
     with open(args.output, "w") as f:
         json.dump(result, f, indent=2)
 
